@@ -1,0 +1,83 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 20.02.4 ] */
+/* [wxMaxima: input   start ] */
+pairs(items, [sets]):=block([result:[]], 
+result: (
+if (emptyp(items)) then [] else
+if (listp(items)) then 
+    if(emptyp(rest(items))) then  [] else
+    cons(cons(first(items),  [second(items)]), 
+                    pairs(rest(rest(items)))) 
+else 
+if (emptyp(items)) then {} else 
+if (setp(items)) then 
+    if(emptyp(rest(items))) then {} else 
+    cons(cons(first(items),  {second(items)}), 
+                    pairs(rest(rest(items))))),  
+if(emptyp(sets)) then return(result) 
+else return(setify(result)) 
+)$
+
+mappend(fn, lst):=block(apply(append, [map(fn, lst)]))$
+
+distrib_a(xlst, ylst):=block(pairs(flatten(map(lambda([y], map(lambda([x], append([x], [y])), xlst)), ylst))))$
+
+distrib_b(xlst, ylst):=block(pairs(flatten(map(lambda([y], map(lambda([x], append(y, [x])), ylst)), xlst))))$
+
+subsets(s, [len]):=block(
+[res:[], len:if(not(emptyp(len))) then first(len), p:(is(length(len)>1) and is(last(len)=p))], 
+res:sort(res:listify(map(listify, powerset(setify(s), len))), lambda([a,b], 
+    if(not(emptyp(b) and not(emptyp(a)))) then (length(a)) < length(b))), 
+if(p) then 
+block([res:[], k], for i in makelist((subsets(s, k)), k, 0, len) do print(i)) else res)$
+
+topology_on(sub, list):=block([res:[], s:sub, l:list, inters:[], unios:[], crit1, crit2, crit3, m], 
+for m in setify(makelist(intersection(map(setify, i)[1], map(setify, i)[length(i)]), i, subsets(s, 2))) do 
+inters:append(inters, [member(m, map(setify, s))]), 
+for m in listify(setify(makelist(union(map(setify, i)[1], map(setify, i)[length(i)]), i, subsets(s, 2)))) do 
+unios:append(unios, [member(m, map(setify, s))]), 
+crit1:subst([true=1, false=0], apply("*", [member([], s) and member(l, s)])), 
+crit2:subst([true=1, false=0], apply("*", inters)), 
+crit3:subst([true=1, false=0], apply("*", unios)), 
+res:crit1*crit2*crit3, 
+subst([1=true, 0=false], res))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+mappend(lambda([x], x*x), [1, 2, 3, 4]);
+distrib_a([[a], [b]], [[1], [2]]);
+distrib_b([[a], [b]], [[1], [2]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+topology_on([[], [1], [1,2, 3, 4]], [1, 2, 3, 4]);
+topology_on([[], [2], [1,2,3,4]], [1, 2, 3, 4]);
+topology_on([[], [3], [1,2,3,4]], [1, 2, 3, 4]);
+topology_on([[], [4], [1,2,3,4]], [1, 2, 3, 4]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+topology_on([[], [1,2], [1,2,3,4]], [1, 2, 3, 4]);
+topology_on([[], [1,3], [1,2,3,4]], [1, 2, 3, 4]);
+topology_on([[], [1,4], [1,2,3,4]], [1, 2, 3, 4]);
+topology_on([[], [2,1], [1,2,3,4]], [1, 2, 3, 4]);
+topology_on([[], [1,2,3], [1,2,3,4]], [1, 2, 3, 4]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+topology_on([[], [1],[1,2], [1,2,3],[1,2,3,4]], [1, 2, 3, 4]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ topology_on([[], [1],[1,2], [1,2,3]], [1, 2, 3, 4]);
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 20.02.4"$

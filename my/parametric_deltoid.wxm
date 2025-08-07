@@ -1,0 +1,33 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 20.02.4 ] */
+/* [wxMaxima: input   start ] */
+if wxanimate_autoplay#false then wxanimate_autoplay:false else wxanimate_autoplay:true;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+kill(x,y,z,t,k,h)$
+x(t,n):=2*''n*(cos(t))*''(1+cos(t))-''n$
+y(t,n):=2*''n*(sin(t))*''(1-cos(t))$
+g(t,n):=(''x(t,n),''y(t,n))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+set_draw_defaults(terminal=pngcairo,nticks=1000, dimensions=[800,600], xrange=[-10, 10], yrange=[-10, 10], 
+    xaxis=true, yaxis=true, xaxis_color=black, yaxis_color=black, grid=true, proportional_axes='xyz,
+    xaxis_width=1.2, yaxis_width=1/2,
+    xaxis_type=solid, yaxis_type=solid,
+    xtics=true, ytics=true, head_length=0.5, head_angle=45)$
+
+wxanimate_framerate:20$
+kill(n)$ n:4$
+wxanimate_draw(k, makelist(''i, i, 0, 2*%pi, .1), 
+    user_preamble="unset polar;", xrange=[-10, 10], yrange=[-10, 10], line_width=3, dimensions=[1200,768],
+parametric(''x(t,''n), ''y(t,''n), t, 0, k*1))$
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 20.02.4"$

@@ -1,0 +1,85 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 20.02.4 ] */
+/* [wxMaxima: input   start ] */
+kill(all)$
+load("draw");
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+von:-10$ bis:10$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+with_slider_draw3d(
+   /* first two arguments are the parameter and parameter values */
+   ang, makelist(i,i,-10,10,0.1), 
+   /* the rest of arguments describe a draw3d scene */
+    dimensions = [800,800],
+    xrange     = [von-1,bis+1],  
+    yrange     = [von-1,bis+1], 
+    zrange     = [von-1,bis+1],
+   nticks     = 80,
+   color      = red,
+   line_width = 2,
+   parametric(l,l/2,-1-2*l,l,von,bis),
+     
+   color = light-blue,
+   line_width = 0.5,
+   implicit(x-y+z+2,x,von,bis,y,von,bis,z,von,bis),
+   color      = black,
+   point_size = 2,
+   points_joined = true,
+   line_width = 1,
+   head_length=0.5,
+   head_angle=15,
+   points([[0,0,0],[0,0,0]]),
+   vector([von,0,0],[bis-von,0,0]),
+   vector([0,von,0],[0,bis-von,0]),
+   vector([0,0,von],[0,0,bis-von]),
+grid = true,
+zlabel = "z",
+ylabel = "y",
+xlabel = "x",
+surface_hide =true,
+view = [100-10*ang, 120-10*ang]
+/*,enhanced3d   = true*/)$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+NFE1:x+y+z-3;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+gt:[1,2,3]+t*[1,0,1];
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+load("angeom");
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+PLOTT_S(NFE1,"","",gt,"","",-10,20);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ wxanimate(a, 10,
+    sin(a*x), [x,-5,5]), wxanimate_framerate=2$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+f:sin(a*x);
+with_slider_draw(b, makelist(i/2,i,1,10), title = concat("a=",float(b)), grid=true, explicit(subst(a=b,f),x,0,10))$
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 20.02.4"$

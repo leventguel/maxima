@@ -1,0 +1,620 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 20.02.4 ] */
+/* [wxMaxima: input   start ] */
+if wxanimate_autoplay#false then wxanimate_autoplay:false else wxanimate_autoplay:true;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: title   start ]
+Parameters:
+   [wxMaxima: title   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+f(t):=(1-t^2)/(1+t^2);
+wxplot2d([parametric, f(t), t, [t, -10, 10]]);
+wxplot2d([parametric, (2*t)/(1+t^2), t, [t, -10, 10]]);
+
+wxplot2d([parametric, f(t), sin(t), [t, -10, 10]]);
+wxplot2d([parametric, f(t), cos(t), [t, -10, 10]]);
+wxplot2d([parametric, f(t), sin(t)^2, [t, -10, 10]]);
+wxplot2d([parametric, f(t), sin(t^2), [t, -10, 10]]);
+wxplot2d([parametric, f(t^2), t, [t, -10, 10]]);
+wxplot2d([parametric, f(t)^2, t, [t, -10, 10]]);
+wxplot2d([parametric, f(t^2), sin(t), [t, -10, 10]]);
+wxplot2d([parametric, f(t)^2, sin(t), [t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+kill(x)$
+wxplot2d((1-x^2)/(1+x^2), [x, -10, 10]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ wxplot2d([parametric, f(t), t+3*f(t)+3*f(t)^10, [t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, f(t),t+2*sin(cos(3*t)), [t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ wxplot2d([parametric, t, t+2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ wxplot2d([parametric, sin(t), 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, sin(t), 2*sin(2*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ wxplot2d([parametric, sin(t), 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, sin(t)^2, 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ wxplot2d([parametric, sin(t)+sin(t)^2, 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ wxplot2d([parametric, sin(t)+cos(t)^2, 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, sin(t)+sin(t)^2+cos(t)^2, 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, sin(t)+sin(t)^2+sin(t)^2, 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, sin(t)+sin(t)^2+sin(t)^2+cos(t)^3, 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, sin(t)+sin(t)^2+sin(t)^3, 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, sin(t)+sin(t)^2+sin(t)^3, 2*cos(3*t),[t, -10, 10]]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([ph], [ph,0,4*%pi],[y,-4*%pi,4*%pi],
+[gnuplot_preamble, "set polar; set zeroaxis;"],
+[xlabel, ""],[ ylabel, ""])$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxdraw2d(user_preamble = "set grid polar",
+nticks = 200,
+grid=true,
+xrange = [-12,12], yrange = [-12,12],
+color = blue, line_width = 2,
+title = "Spiral",
+polar(theta,theta,0,4*%pi),
+proportional_axes = xy
+)$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, t, 2*cos(3*t),[t, -10, 10]], 
+    [gnuplot_preamble, "set polar; set zeroaxis;"], [same_xy, true], [nticks, 1000]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxdraw2d(user_preamble = "set grid polar",
+                       nticks        = 200,
+                       xrange        = [-5,5],
+                       yrange        = [-5,5],
+                       color         = blue,
+                       line_width    = 3,
+                       title         = "Hyperbolic Spiral",
+                       polar(10/theta,theta,1,10*%pi) )$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, t, 2*cos(3*t)^2,[t, -10, 10]], 
+    [gnuplot_preamble, "set polar; set zeroaxis;"], [same_xy, true], [nticks, 1000]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, t, 2*cos(4*t),[t, -10, 10]], 
+    [gnuplot_preamble, "set polar; set zeroaxis;"], [same_xy, true], [nticks, 1000]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, t, 2*cos(4*t)^2,[t, -10, 10]], 
+    [gnuplot_preamble, "set polar; set zeroaxis;"], [same_xy, true], [nticks, 1000]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, theta,theta, [theta, 0, 4*%pi]], [same_xy, true], [nticks, 1000])$
+wxplot2d([parametric, theta,theta, [theta, 0, 4*%pi]], [same_xy, true], [nticks, 1000], [gnuplot_preamble, "set polar; set zeroaxis;"])$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([
+        [parametric, theta,theta, [theta, 0, %pi]], 
+        [parametric, theta^2,theta, [theta, 0, %pi^(1/2)]],
+        [parametric, theta, theta^2, [theta, 0, %pi]]
+    ], [same_xy, true], [nticks, 1000], [gnuplot_preamble, "set polar; set zeroaxis; set size ratio -1"]), 
+wxplot_size=[800,600]$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([
+        [parametric, theta,theta, [theta, 0, %pi]], 
+        [parametric, theta^2,theta, [theta, 0, %pi^(1/2)]],
+        [parametric, theta, theta^2, [theta, 0, %pi]]
+    ], [same_xy, true], [nticks, 1000], [gnuplot_preamble, "set polar; set zeroaxis; set size ratio -1; set grid polar; set size square;"])$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, t, -2*cos(t^(1/2)),[t, -10, 10]], 
+    [gnuplot_preamble, "set polar; set zeroaxis; set size square;"], [same_xy, true], [nticks, 1000]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([parametric, t, 2*cos(t^(1/2)),[t, -10, 10]], 
+    [gnuplot_preamble, "set polar; set zeroaxis; set size square;"], [same_xy, true], [nticks, 1000]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([[parametric, t, 2*cos(t^(1/2)),[t, -10, 10]],
+        [parametric, t, -2*cos(t^(1/2)),[t, -10, 10]]], 
+    [gnuplot_preamble, "set polar; set zeroaxis; set size square;"], [same_xy, true], [nticks, 1000]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+n: 200$
+x: makelist(2*%pi*i/n, i, 0, n)$
+
+p: []$
+y1: sin(t)$
+p: endcons([parametric, t, y1, [t, 0, 2*%pi]], p)$
+
+y2: cos(t)$
+p: endcons([parametric, t, y2, [t, 0, 2*%pi]], p)$
+
+gnuplot_reset()$
+/* display all plots in p */
+wxplot2d(p, [gnuplot_preamble, "set polar; set zeroaxis;"]);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+n: 200$
+p: []$
+y1: 2*sin(2*t)$
+p: endcons([parametric, t, y1^2, [t, 0, 2*%pi]], p)$
+y2: 2*cos(3*t)$
+p: endcons([parametric, t, y2^2, [t, 0, 2*%pi]], p)$
+
+gnuplot_reset()$
+multiplot_mode(none)$
+/* display all plots in p */
+wxplot2d(p, [gnuplot_preamble, "set term pngcairo enhanced; set polar; set zeroaxis;set size square; set size ratio -1;"], [same_xy, true]),
+ wxplot_size=[800,600]$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d(
+[ [parametric, t, 2*cos(t^(1/2)),[t, -10, 10]], [parametric, t, -2*cos(t^(1/2)),[t, -10, 10]] ], 
+    [gnuplot_preamble, "set polar; set grid; set grid polar; set zeroaxis; set size square;"], 
+    [same_xy, true], [nticks, 200], [grid, 50,50]), wxplot_size=[800,600]$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxdraw(terminal=pngcairo,
+    gr2d(user_preamble = "set grid; set grid polar;set size square", nticks=1000, dimensions=[800,600], proportional_axes='xy,
+    color=red, line_width=2, polar(2*cos(theta^(1/2)), theta,-10, 10)),
+    gr2d(user_preamble = "set grid; set grid polar; set size square", nticks=1000, dimensions=[800,600], proportional_axes='xy,
+    color=blue, line_width=2, polar(-2*cos(theta^(1/2)), theta,-10, 10)),
+    gr2d(user_preamble = "set grid; set grid polar; set size square", nticks=1000, dimensions=[800,600], proportional_axes='xy,
+        line_width=2,
+    color=red, polar(2*cos(theta^(1/2)), theta,-10, 10), color=blue, polar(-2*cos(theta^(1/2)), theta,-10, 10)), 
+    columns=2), wxplot_size=[1200,800]$
+/* [wxMaxima: input   end   ] */
+/* [wxMaxima: question  start ] */
+(dbm:2)
+/* [wxMaxima: question  end   ] */
+/* [wxMaxima: answer  start ] */
+:top;
+/* [wxMaxima: answer  end   ] */
+/* [wxMaxima: question  start ] */
+(dbm:1)
+/* [wxMaxima: question  end   ] */
+/* [wxMaxima: answer  start ] */
+kill(all)$
+debugmode(false)$
+load(draw)$
+wxdraw2d(user_preamble="set grid polar",
+    terminal=png, xrange=[-10,10],yrange=[-10,10],
+polar(t, 2*cos(t^(1/2)), -10, 10),
+polar(t,-2*cos(t^(1/2)), -10, 10), columns=2)$ 
+/* [wxMaxima: answer  end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ wxdraw2d(user_preamble = "set grid polar",
+                       nticks        = 200,
+                       xrange        = [-5,5],
+                       yrange        = [-5,5],
+                       color         = blue,
+                       line_width    = 3,
+                       title         = "Hyperbolic Spiral",
+                       polar(10/theta,theta,1,10*%pi) )$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+kill(c, x, Y)$ 
+Y(c,x) := if c>x then 0 else (x-c)^2/4;
+   with_slider_draw(
+       c, /* the name of the variable to attach to the slider */
+       makelist(i,i,0,1,0.1), /* a list of values that the variable can have */
+       subst([c=c], explicit(Y(c,x), x, 0, 2)) /* plot the function */
+   )$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+p;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 0, 2*%pi,0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(cos(t), sin(t), t, 0, k))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 0, 2*%pi,0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(cos(t), sin(t), t, -k, 0))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 0, 2*%pi,0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(cos(t), sin(t), t, -k/2, k/2))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 2*%pi,0,-0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(cos(t), sin(t), t, -k/2, k/2))$
+
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 2*%pi,0,-0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(cos(t), sin(t), t, -k, 0))$
+
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 2*%pi,0,-0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(sin(t), cos(t), t, -k/2, k/2))$
+
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 2*%pi,0,-0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(sin(t), cos(t), t, -k, 0))$
+
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 2*%pi,0,-0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(sin(t), cos(t), t, 0, k))$
+
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 2*%pi,0,-0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(sin(t), cos(t), t, -k/2, k/2))$
+
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 0,2*%pi,0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(sin(t), cos(t), t, -k/2, k/2))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 2*%pi,0,-0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(cos(-t), sin(t), t, -k/2, k/2))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 2*%pi,0,-0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(cos(t), -sin(t), t, -k/2, k/2))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 0,2*%pi,0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(cos(t), -sin(t), t, -k/2, k/2))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate:10$
+with_slider_draw(k,
+    makelist(i, i, 2*%pi,0,-0.1),
+    nticks=200, dimensions=[800,600],
+    color=red, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(-cos(t), sin(t), t, -k/2, k/2))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_draw(
+    a, 3,
+    explicit(sin(a*x), x, -4, 4),
+    title=printf(false, "a=~a", a))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+  wxdraw2d(explicit(exp(x),x,-1,3),
+    color = red,
+    key   = "This is the parametric one!!",
+    parametric(2*cos(rrr),rrr^2,rrr,0,2*%pi))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ wxdraw3d(explicit(exp(sin(x)+cos(x^2)),x,-3,3,y,-3,3), 
+    color = royalblue,
+    parametric(cos(5*u)^2,sin(7*u),u-2,u,0,2),
+    color      = turquoise,
+    line_width = 2,
+    parametric(t^2,sin(t),2+t,t,0,2),
+    surface_hide = true,
+    title = "Surface & curves" )$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+load(sound)$
+set_sound_defaults(
+   player="aplay",
+   draw_wave = true,
+   draw_wave_options = [terminal   = png,
+                        dimensions=[800,200]])$
+wxplay(
+  noise_generator = uniform(-50, 100),
+  wave(1000 * sqrt(t) * sin(2 * %pi * 220 * t), t, 0, 1))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplay(
+  noise_generator = uniform(-50, 100),
+  wave(1000 * sqrt(t) * sin(2 * %pi * 220 * t), t, 0, 1)) $
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+load(interpol)$
+pol : lagrange ([[0,0.1],[0.2,0.4],[0.3, 0.2],[0.5, 0.8],[0.7, 0.6],[0.9, 0.1],[1,0]]) $
+f(x) := ''pol $
+wxdraw2d(
+   terminal   = png,
+   dimensions = [800,200],
+   explicit(f(t),t,0,1))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplay(
+  noise_generator = uniform(-50, 100),
+  wave(1000*sqrt(t)*3*sin(2*220*t), t, 0, 2*%pi),
+  wave(1000*sqrt(t)*2*cos(3*432*t), t, 0, 2*%pi)) $
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+play(
+  envelope = function(f(t), t, 0, 1),
+  wave (2000 * sin(2*%pi*440*t), t, 0, 2) )$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+with_slider( t, makelist(i/109, i, 0, 200), [cos(x)*sin(x*t)], [x,0,40] );
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate=6$
+wxanimate(a, makelist(i, i, 0, 2*%pi, 0.1), 
+    [parametric, 3*sin(2*t*a),2*cos(3*t*a) ,[t, 0, 1]], [x, -3, 3], [y, -3, 3], same_xy),
+ [wxplot_size=[800,600]]$
+
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate=6$
+wxanimate(a, makelist(i, i, 2*%pi, 0, -0.1), 
+    [parametric, 3*sin(2*t*a),2*cos(3*t*a) ,[t, 0, 1]], [x, -3, 3], [y, -3, 3], same_xy),
+ [wxplot_size=[800,600]]$
+
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxanimate_framerate=6$
+wxanimate(a, makelist(i, i, -2*%pi, 2*%pi, 0.1), 
+    [parametric, 3*sin(2*t*a),2*cos(3*t*a) ,[t, 0, 1]], [x, -3, 3], [y, -3, 3], same_xy),
+ [wxplot_size=[800,600]]$
+
+
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+with_stdout ("data.txt", for x:0 thru 10 do
+                                       print (x, x^2, x^3))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+data: read_matrix ("data.txt")$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+wxplot2d([discrete, transpose(data)[2], transpose(data)[3]],
+            [style,points], [point_type,diamond], [color,red])$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ with_slider_draw(
+    f,[1,2,3,4,5,6,7,10],
+    title=concat("f=",f,"Hz"),
+    explicit(
+        sin(2*%pi*f*x),
+        x,0,1
+    ),grid=true
+)$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+f:sin(a*x);
+with_slider_draw(
+    a,makelist(i/2,i,1,10),
+    title=concat("a=",float(a)),
+    grid=true,
+    explicit(''f,x,0,10)
+)$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+fx:sin(t);
+fy:cos(t);
+with_slider_draw(
+    a,makelist(i,i,0,2*%pi, 0.1),
+    grid=true, nticks=200, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(''fx,''fy,t,0,a)
+)$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+with_slider_draw(
+    a,makelist(i,i,0,2*%pi, 0.1),
+    grid=true, nticks=200, xrange=[-2, 2], yrange=[-2, 2],
+    parametric(cos(t),sin(t),t,0,a)
+)$
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 20.02.4"$

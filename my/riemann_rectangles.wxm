@@ -1,0 +1,80 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 20.02.4 ] */
+/* [wxMaxima: input   start ] */
+/* Two Maxima functions for introductory integral calculus
+(c) 2016, themaximalist.org  */
+
+/* RiemannSum
+fn is the function to be integrated on the interval [a,b]
+n rectangles
+opt specifies:
+0: left endpoints
+1: midpoints
+2: right endpoints
+*/
+
+RiemannSum(fn,a,b,n,opt):=
+block([xx,s],
+xx(i,n):= a+(i+opt/2)*(b-a)/n,
+s: sum(ev(fn,x=xx(i,n)),i,0,n-1)*(b-a)/n,
+float(s)
+
+)$
+
+/* RiemannRectangles to Draw rectangles
+fn is the function to be integrated:
+on the interval [a,b]
+n rectangles
+opt specifies:
+0: left endpoints
+1: midpoints
+2: right endpoints
+*/
+
+load(draw)$
+
+RiemannRectangles(fn,a,b,n,opt):=
+block([xi,xx,rects,wxd],
+xi(i,n):= a+i*(b-a)/n,
+xx(i,n):= a+(i+opt/2)*(b-a)/n,
+rects(n):=makelist(rectangle([xi(k,n),0], [xi(k+1,n),ev(fn,x=xx(k,n))]),k,0,n-1),
+wxd(n):=apply(wxdraw2d,
+append([xrange=[a-(b-a)/4, b+(b-a)/4],color=blue],
+rects(n),
+[transparent=true, explicit(fn,x,a, b)]
+)
+),
+wxd(n)
+)$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+ RiemannRectangles(x^2, 0, 1, 5, 0);
+ RiemannRectangles(x^2, 0, 1, 5, 1);
+ RiemannRectangles(x^2, 0, 1, 5, 2);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+RiemannSum(x^2, 0, 1, 5, 0);
+RiemannSum(x^2, 0, 1, 5, 1);
+RiemannSum(x^2, 0, 1, 5, 2);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+RiemannSum(x^2, 0, 1, 5, 0) + RiemannSum(x^2, 0, 1, 5, 1) +RiemannSum(x^2, 0, 1, 5, 2);
+RiemannSum(x^2, 0, 1, 5, 0)/2 + RiemannSum(x^2, 0, 1, 5, 1)/2 +RiemannSum(x^2, 0, 1, 5, 2)/2;
+RiemannSum(x^2, 0, 1, 5, 0) + RiemannSum(x^2, 0, 1, 5, 1)/2 +RiemannSum(x^2, 0, 1, 5, 2)/3;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+(RiemannSum(x^2, 0, 1, 5, 0) + RiemannSum(x^2, 0, 1, 5, 1) +RiemannSum(x^2, 0, 1, 5, 2))/3;
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 20.02.4"$

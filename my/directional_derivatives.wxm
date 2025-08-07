@@ -1,0 +1,152 @@
+/* [wxMaxima batch file version 1] [ DO NOT EDIT BY HAND! ]*/
+/* [ Created with wxMaxima version 20.02.4 ] */
+/* [wxMaxima: input   start ] */
+dd(fun, vec, [point]):=block([dim:length(vec)], 
+  if(get(vect, 'version)=false) then load(vect), 
+  declare(express, evfun), 
+  if(dim=3) then scalefactors([x, y, z]) 
+            else if(dim=2) then scalefactors([x, y]) 
+            else if(dim=1) then scalefactors([x]), 
+  directional_derivative:ev((grad(fun) . vec)/sqrt(vec . vec), diff, express), 
+  if(not(emptyp(point))) then return(at(directional_derivative, 
+                                              [x=point[1], y=point[2]])) 
+  else return(directional_derivative))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+f(x, y):=x^2*y+x*y^2;
+v:[3, 4]; P:[-1, 2];
+
+dd(f(x,y), v);
+dd(f(x,y), v, -1, 2);
+grad(f(x,y)), diff,express;
+subst([x=-1, y=2], ev(grad(f(x,y)), diff,express));
+at(ev(grad(f(x,y)), diff, express), [x=-1, y=2]);
+v/sqrt(v.v), express;
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+dd(fun, vec, [point]):=block([dim:length(vec), points], if(get(vect, 'version)=false) then load(vect),
+declare(express, evfun), 
+if(not(emptyp(point))) then 
+if(length(point)=3) then points:[point[1], point[2], point[3]] 
+else if(length(point)=2) then points:[point[1], point[2]] 
+else if(length(point)=1) then points:[point[1]], 
+if(dim=3) then scalefactors([x, y, z]) else if(dim=2) then scalefactors([x, y]) else if(dim=1)
+then scalefactors([x]), 
+directional_derivative:ev((grad(fun).vec)/sqrt(vec.vec), diff, express),  
+if(not(emptyp(point))) then 
+    return(at(directional_derivative, map("=", [x, y, z], points))) 
+else return(directional_derivative))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+dd('fun, vec, [point]):=block([dim:length(vec), points, vars], if(get(vect, 'version)=false) then load(vect),
+declare(express, evfun), 
+vars:makelist(part(fun, i), i, length(fun)), 
+if(not(emptyp(point))) then points:makelist(part(point, i), i, length(point)), 
+scalefactors(vars), 
+directional_derivative:ev((grad(fun).vec)/sqrt(vec.vec), diff, express),  
+if(not(emptyp(point))) then 
+    return(at(directional_derivative, map("=", vars, points))) 
+else return(directional_derivative))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+dd('fun, vec, [point]):=block([points, vars, temp], if(get(vect, 'version)=false) then load(vect),
+declare(express, evfun), 
+vars:makelist(part(fun, i), i, length(fun)), 
+gradient:makelist(ev(diff(fun, temp)), temp, vars), 
+if(not(emptyp(point))) then points:makelist(part(point, i), i, length(point)),  
+directional_derivative:ev(gradient.vec/sqrt(vec.vec), express),  
+if(not(emptyp(point))) then 
+    return(at(directional_derivative, map("=", vars, points))) 
+else return(directional_derivative))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+f(x,y):=(x^2)*y+x*(y^2);
+P:[-1,2]; v:[3,4];
+dd(f(x,y),v);
+dd(f(x,y),v,-1,2);
+
+g(x,y,z):=sqrt(x^2+y^2+z^2);
+P:[2,6,-3]; u:[1,1,1];
+dd(g(x,y,z),u);
+dd(g(x,y,z),u,2,6,-3);
+
+h(w,x,y,z):=w*x+w*y+w*z+x*y+x*z+y*z;
+P:[2,0,-1,-1]; s:[1,-1,1,-1];
+dd(h(w,x,y,z),s);
+dd(h(w,x,y,z),s,2,0,-1,-1);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+dd('fun, vec, [point]):=block([points, vars, temp], if(get(vect, 'version)=false) then load(vect),
+declare(express, evfun), 
+vars:makelist(part(fun, i), i, 1, length(fun)), 
+gradient:makelist(ev(diff(fun, temp)), temp, vars), 
+if(not(emptyp(point))) then points:makelist(part(point, i), i, 1, length(point)),  
+directional_derivative:ev(gradient.vec/sqrt(vec.vec), express),  
+if(not(emptyp(point))) then 
+    return(at(directional_derivative, map("=", vars, points))) 
+else return(directional_derivative))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+f(x,y):=(x^2)*y+x*(y^2);
+P:[-1,2]; v:[3,4];
+dd(f(x,y),v);
+
+g(x,y,z):=sqrt(x^2+y^2+z^2);
+P:[2,6,-3]; u:[1,1,1];
+dd(g(x,y,z),u);
+dd(g(x,y,z),u,2,6,-3);
+
+h(w,x,y,z):=w*x+w*y+w*z+x*y+x*z+y*z;
+P:[2,0,-1,-1]; s:[1,-1,1,-1];
+dd(h(w,x,y,z),s);
+dd(h(w,x,y,z),s,2,0,-1,-1);
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+dd('fun, vec, [point]):=block([points, vars, gradient], if(get(vect, 'version)=false) then load(vect),
+declare(express, evfun), 
+vars:makelist(part(fun, i), i, 1, length(fun)), 
+gradient:makelist(ev(diff(fun, temp)), temp, vars), 
+if(not(emptyp(point))) then points:makelist(part(point, i), i, 1, length(point)),  
+directional_derivative:ev(gradient.vec/sqrt(vec.vec), express),  
+if(not(emptyp(point))) then 
+    return(at(directional_derivative, map("=", vars, points))) 
+else return(directional_derivative))$
+/* [wxMaxima: input   end   ] */
+
+
+/* [wxMaxima: input   start ] */
+f(x,y):=(x^2)*y+x*(y^2);
+P:[-1,2]; v:[3,4];
+dd(f(x,y),v);
+
+g(x,y,z):=sqrt(x^2+y^2+z^2);
+P:[2,6,-3]; u:[1,1,1];
+dd(g(x,y,z),u);
+dd(g(x,y,z),u,2,6,-3);
+
+h(w,x,y,z):=w*x+w*y+w*z+x*y+x*z+y*z;
+P:[2,0,-1,-1]; s:[1,-1,1,-1];
+dd(h(w,x,y,z),s);
+dd(h(w,x,y,z),s,2,0,-1,-1);
+/* [wxMaxima: input   end   ] */
+
+
+
+/* Old versions of Maxima abort on loading files that end in a comment. */
+"Created with wxMaxima 20.02.4"$
